@@ -799,6 +799,10 @@ A set permission must name a concrete space type. In other words, the `spaceType
 
 When expressing space resources in a permission set, the `spaceType` must follow the [Namespace Authority](https://atproto.com/specs/permission#namespace-authority) requirements associated with permission sets. However, the collection parameter may be a wildcard or list collections under a different namespace authority than the space and the permission set.
 
+### Legacy sessions
+
+Spaces are designed for use with OAuth and [atproto permissions](https://atproto.com/specs/permission). A PDS may also accept legacy sessions created with the full account password on space methods. A PDS should not accept sessions created with an app password. This keeps [account migration](#account-migration) working, including for takendown accounts, as well as CLI tools for account repair. Applications SHOULD NOT rely on this, and asking a user for their account password to access their spaces is an anti-pattern. Support is expected to be deprecated once alternatives such as PDS API tokens and more featureful account management interfaces are available.
+
 ## XRPC API
 
 All protocol XRPC methods for atproto spaces are currently defined under the `com.atproto.space` namespace.
